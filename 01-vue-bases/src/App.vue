@@ -1,14 +1,16 @@
 <script setup lang="ts">
+import PokemonInfo from "./components/PokemonInfo.vue";
 import ShoppingCart from "./components/ShoppingCart.vue";
 import { useProducts } from "./composable/useProducts";
 
-const { products, handleDecrementQuantity, handleIncrementQuantity } = useProducts();
+const { products, handleDecrementQuantity, handleIncrementQuantity } =
+  useProducts();
 </script>
 
 <template>
   <div class="container">
     <h2>Mi carrito de compras</h2>
-    
+
     <div class="grid" v-if="products.length > 0">
       <ShoppingCart
         v-for="product in products"
@@ -20,11 +22,13 @@ const { products, handleDecrementQuantity, handleIncrementQuantity } = useProduc
         @decrement="() => handleDecrementQuantity(product.id)"
       />
     </div>
-    
+
     <div v-else class="empty-cart">
       <p>Tu carrito está vacío</p>
     </div>
   </div>
+
+  <PokemonInfo />
 </template>
 
 <style scoped>
